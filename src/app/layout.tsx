@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import { Montserrat, Inter } from "next/font/google";
+import "./globals.css";
+
+const montserrat = Montserrat({
+  subsets: ["latin"],
+  variable: "--font-montserrat",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Furrever Smart | AI-Powered Pet Accessories",
+  description: "Enterprise-grade AI pet accessories for wholesale and dropshipping",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" className={`${montserrat.variable} ${inter.variable}`}>
+      <body className="font-inter antialiased">{children}</body>
+    </html>
+  );
+}
