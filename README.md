@@ -68,6 +68,19 @@ Open [http://localhost:3000](http://localhost:3000).
 - `/admin` – Admin dashboard
 - `/admin/listings` – Manage product listings
 
+## Push to Git (GitHub)
+
+1. Create a new repository on [GitHub](https://github.com/new) (no need to add a README or .gitignore).
+2. Add the remote and push:
+
+```bash
+git remote add origin https://github.com/YOUR_USERNAME/furrever-smart.git
+git branch -M main
+git push -u origin main
+```
+
+Replace `YOUR_USERNAME/furrever-smart` with your GitHub username and repo name.
+
 ## Deploy to Vercel
 
 **Option A – Vercel CLI**
