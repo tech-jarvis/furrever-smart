@@ -3,39 +3,39 @@
 import { CATEGORIES, type Category } from "@/lib/categories";
 
 interface CategorySidebarProps {
-  selectedCategory: Category;
-  onSelectCategory: (category: Category) => void;
+  activeCategory: Category;
+  onCategoryChange: (category: Category) => void;
 }
 
-/**
- * Sidebar for filtering products by category
- */
-export default function CategorySidebar({
-  selectedCategory,
-  onSelectCategory,
-}: CategorySidebarProps) {
+const categoryEmojis: Record<string, string> = {
+  All: "🐾",
+  "Smart Feeders": "🍽️",
+  "AI Health Trackers": "💓",
+  "Interactive Play": "🎾",
+  "Smart Wearables": "⌚",
+  "Automated Care": "🤖",
+};
+
+export default function CategorySidebar({ activeCategory, onCategoryChange }: CategorySidebarProps) {
   return (
-    <aside className="w-full lg:w-64 shrink-0">
-      <div className="sticky top-24 p-4 rounded-2xl bg-slate/60 border border-slate-600/50">
-        <h3 className="font-montserrat font-semibold text-white mb-4">
-          Categories
-        </h3>
-        <nav className="space-y-1">
-          {CATEGORIES.map((cat) => (
+    <div className="w-56 shrink-0">
+      <h3 className="font-montserrat font-semibold text-bark mb-4">Categories</h3>
+      <ul className="space-y-1">
+        {CATEGORIES.map((cat) => (
+          <li key={cat}>
             <button
-              key={cat}
-              onClick={() => onSelectCategory(cat)}
-              className={`block w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                selectedCategory === cat
-                  ? "bg-electric-mint/20 text-electric-mint"
-                  : "text-slate-400 hover:text-white hover:bg-slate-600/50"
-              }`}
+              onClick={() => onCategoryChange(cat)}
+              className={`w-full text-left px-4 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-2 ${activeCategory === cat
+                  ? "bg-paw-coral/10 text-paw-coral"
+                  : "text-bark-light hover:bg-cream hover:text-bark"
+                }`}
             >
+              <span>{categoryEmojis[cat] ?? "📦"}</span>
               {cat}
             </button>
-          ))}
-        </nav>
-      </div>
-    </aside>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

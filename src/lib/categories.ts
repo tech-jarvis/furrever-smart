@@ -7,6 +7,8 @@ export const CATEGORIES = [
   "Smart Feeders",
   "AI Health Trackers",
   "Interactive Play",
+  "Smart Wearables",
+  "Automated Care",
 ] as const;
 
 export type Category = (typeof CATEGORIES)[number];

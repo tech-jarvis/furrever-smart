@@ -1,50 +1,25 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import Link from "next/link";
+import { useState } from "react";
 import Navbar from "@/components/layout/Navbar";
-import ProductCard from "@/components/catalog/ProductCard";
+import Footer from "@/components/landing/Footer";
 import CategorySidebar from "@/components/catalog/CategorySidebar";
-import {
-  getProductsByCategory,
-  addToBulkQuote,
-  getBulkQuote,
-  removeFromBulkQuote,
-} from "@/lib/mock-db";
+import ProductCard from "@/components/catalog/ProductCard";
+import { getProducts, addToBulkQuote, getBulkQuote, removeFromBulkQuote } from "@/lib/mock-db";
+import type { Product } from "@/lib/mock-db";
 import type { Category } from "@/lib/categories";
-import { ArrowLeft } from "lucide-react";
+import { ShoppingCart, X, Send } from "lucide-react";
 
-/**
- * B2B Product Catalog - scalable grid with filtering and bulk quote
- */
 export default function CatalogPage() {
-  const [selectedCategory, setSelectedCategory] = useState<Category>("All");
+  const allProducts = getProducts();
+  const [activeCategory, setActiveCategory] = useState<Category>("All");
   const [bulkQuote, setBulkQuote] = useState(getBulkQuote());
-  const [showQuotePanel, setShowQuotePanel] = useState(false);
 
-  // Filter products by selected category (client-side for mock; in prod would use API)
-  const products = useMemo(
-    () => getProductsByCategory(selectedCategory),
-    [selectedCategory]
-  );
+  const filteredProducts = activeCategory === "All" ? allProducts : allProducts.filter((p) => p.category === activeCategory);
 
-  const handleAddToBulkQuote = (product: {
-    id: string;
-    name: string;
-    sku: string;
-    wholesalePrice: number;
-  }) => {
-    addToBulkQuote(
-      {
-        productId: product.id,
-        productName: product.name,
-        sku: product.sku,
-        quantity: 1,
-      },
-      product.wholesalePrice
-    );
+  const handleAddToBulkQuote = (product: Product) => {
+    addToBulkQuote({ productId: product.id, productName: product.name, sku: product.sku, quantity: 1 }, product.wholesalePrice);
     setBulkQuote(getBulkQuote());
-    setShowQuotePanel(true);
   };
 
   const handleRemoveFromQuote = (productId: string) => {
@@ -52,105 +27,75 @@ export default function CatalogPage() {
     setBulkQuote(getBulkQuote());
   };
 
-  const totalAmount = bulkQuote.reduce(
-    (sum, item) => sum + item.quantity * item.unitPrice,
-    0
-  );
-
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen bg-cream">
       <Navbar />
-
-      <div className="pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+      <div className="pt-20 pb-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          {/* Header */}
-          <div className="mb-8">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 text-slate-400 hover:text-electric-mint mb-4"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Back to Home
-            </Link>
-            <h1 className="font-montserrat font-bold text-3xl sm:text-4xl text-white">
-              B2B Product Catalog
-            </h1>
-            <p className="text-slate-400 mt-2">
-              Browse our AI-powered pet accessories. Add items to request a bulk
-              quote.
-            </p>
+          <div className="mb-8 pt-4">
+            <h1 className="font-montserrat font-bold text-3xl text-bark mb-2">AI Pet Product Catalog 🐾</h1>
+            <p className="text-bark-light">Browse smart pet accessories from verified sellers worldwide.</p>
           </div>
 
-          <div className="flex flex-col lg:flex-row gap-8">
-            {/* Sidebar */}
-            <CategorySidebar
-              selectedCategory={selectedCategory}
-              onSelectCategory={setSelectedCategory}
-            />
-
-            {/* Product grid */}
+          <div className="flex gap-8">
+            <div className="hidden md:block">
+              <CategorySidebar activeCategory={activeCategory} onCategoryChange={setActiveCategory} />
+            </div>
             <div className="flex-1">
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-                {products.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    onAddToBulkQuote={handleAddToBulkQuote}
-                  />
+              <div className="md:hidden mb-4">
+                <select value={activeCategory} onChange={(e) => setActiveCategory(e.target.value as Category)}
+                  className="w-full px-4 py-3 rounded-lg bg-white border border-warm-gray text-bark focus:outline-none focus:border-paw-coral">
+                  <option value="All">All Categories</option>
+                  <option value="Smart Feeders">Smart Feeders</option>
+                  <option value="AI Health Trackers">AI Health Trackers</option>
+                  <option value="Interactive Play">Interactive Play</option>
+                  <option value="Smart Wearables">Smart Wearables</option>
+                  <option value="Automated Care">Automated Care</option>
+                </select>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filteredProducts.map((product) => (
+                  <ProductCard key={product.id} product={product} onAddToBulkQuote={handleAddToBulkQuote} />
                 ))}
               </div>
-
-              {products.length === 0 && (
-                <div className="text-center py-16 text-slate-400">
-                  No products in this category.
+              {filteredProducts.length === 0 && (
+                <div className="text-center py-16">
+                  <p className="text-bark-light text-lg">No products found in this category.</p>
                 </div>
               )}
             </div>
-
-            {/* Bulk Quote floating panel */}
-            {showQuotePanel && (
-              <div className="lg:w-80 shrink-0">
-                <div className="sticky top-24 p-5 rounded-2xl bg-slate/80 border border-electric-mint/30">
-                  <h3 className="font-montserrat font-semibold text-white mb-4">
-                    Bulk Quote ({bulkQuote.length} items)
-                  </h3>
-                  <div className="space-y-3 max-h-64 overflow-y-auto">
-                    {bulkQuote.map((item) => (
-                      <div
-                        key={item.productId}
-                        className="flex items-start justify-between gap-2 p-3 rounded-lg bg-slate-800/50"
-                      >
-                        <div className="min-w-0">
-                          <p className="text-white text-sm font-medium truncate">
-                            {item.productName}
-                          </p>
-                          <p className="text-slate-400 text-xs">
-                            {item.quantity} × ${item.unitPrice.toFixed(2)}
-                          </p>
-                        </div>
-                        <button
-                          onClick={() => handleRemoveFromQuote(item.productId)}
-                          className="text-red-400 hover:text-red-300 text-sm"
-                        >
-                          Remove
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="mt-4 pt-4 border-t border-slate-600">
-                    <p className="text-electric-mint font-semibold text-lg">
-                      Total: ${totalAmount.toFixed(2)}
-                    </p>
-                    <button className="w-full mt-3 py-3 rounded-xl bg-electric-mint text-charcoal font-semibold hover:shadow-glow">
-                      Request Quote
-                    </button>
-                  </div>
-                </div>
-              </div>
-            )}
           </div>
         </div>
       </div>
+
+      {bulkQuote.length > 0 && (
+        <div className="fixed bottom-6 right-6 w-80 bg-white border border-warm-gray rounded-2xl shadow-warm-lg p-5 z-40">
+          <div className="flex items-center justify-between mb-3">
+            <h3 className="font-montserrat font-semibold text-bark flex items-center gap-2">
+              <ShoppingCart className="w-5 h-5 text-paw-coral" /> Bulk Quote
+            </h3>
+            <span className="text-bark-light text-sm">{bulkQuote.length} items</span>
+          </div>
+          <div className="space-y-2 max-h-40 overflow-y-auto mb-3">
+            {bulkQuote.map((item) => (
+              <div key={item.productId} className="flex items-center justify-between py-1.5 text-sm">
+                <span className="text-bark truncate mr-2">{item.productName}</span>
+                <div className="flex items-center gap-2">
+                  <span className="text-paw-coral font-medium">${item.unitPrice.toFixed(2)}</span>
+                  <button onClick={() => handleRemoveFromQuote(item.productId)} className="text-bark-light hover:text-paw-coral">
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+          <button className="w-full flex items-center justify-center gap-2 py-2.5 rounded-full bg-gradient-to-r from-paw-coral to-paw-pink text-white font-semibold text-sm hover:shadow-coral-glow transition-all">
+            <Send className="w-4 h-4" /> Request Quote
+          </button>
+        </div>
+      )}
+
+      <Footer />
     </main>
   );
 }

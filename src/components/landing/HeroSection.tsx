@@ -1,73 +1,76 @@
 "use client";
 
 import Link from "next/link";
-import { Cpu } from "lucide-react";
+import { PawPrint, Sparkles, Zap, Heart } from "lucide-react";
 
-/**
- * Hero section with geometric grid background, tech badge, headline, and CTA
- */
 export default function HeroSection() {
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
-      {/* Geometric grid background overlay */}
-      <div className="absolute inset-0 bg-charcoal">
+    <section className="relative min-h-[85vh] flex flex-col items-center justify-center overflow-hidden pt-20">
+      {/* Background */}
+      <div className="absolute inset-0 bg-cream">
+        {/* Soft gradient blobs */}
         <div
-          className="absolute inset-0 opacity-20"
-          style={{
-            backgroundImage: `
-              linear-gradient(rgba(6, 255, 165, 0.1) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(6, 255, 165, 0.1) 1px, transparent 1px)
-            `,
-            backgroundSize: "60px 60px",
-          }}
+          className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full opacity-20 blur-3xl"
+          style={{ background: "radial-gradient(circle, #FF6B6B, transparent 70%)" }}
         />
-        {/* Radial gradient for depth */}
         <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(ellipse at 50% 0%, rgba(14, 165, 233, 0.1) 0%, transparent 50%)",
-          }}
+          className="absolute bottom-0 left-0 w-[500px] h-[500px] rounded-full opacity-15 blur-3xl"
+          style={{ background: "radial-gradient(circle, #20B2AA, transparent 70%)" }}
+        />
+        <div
+          className="absolute top-1/2 left-1/2 w-[400px] h-[400px] rounded-full opacity-10 blur-3xl"
+          style={{ background: "radial-gradient(circle, #9B72F2, transparent 70%)" }}
         />
       </div>
 
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        {/* Edge AI Processing badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate/80 border border-electric-mint/30 mb-8">
-          <Cpu className="w-4 h-4 text-electric-mint animate-pulse" />
-          <span className="text-electric-mint font-montserrat font-medium text-sm">
-            Edge AI Processing
+      {/* Floating paw elements */}
+      <div className="absolute top-1/4 left-[15%] text-4xl animate-float opacity-20">🐾</div>
+      <div className="absolute top-1/3 right-[20%] text-3xl animate-float-delayed opacity-15">🐶</div>
+      <div className="absolute bottom-1/4 left-[25%] text-3xl animate-float opacity-15">🐱</div>
+      <div className="absolute bottom-1/3 right-[15%] text-2xl animate-float-delayed opacity-20">🦴</div>
+
+      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        {/* Badge */}
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-paw-coral/10 border border-paw-coral/25 mb-8">
+          <Sparkles className="w-4 h-4 text-paw-coral" />
+          <span className="text-paw-coral text-sm font-medium">
+            AI-Powered Pet Marketplace
           </span>
         </div>
 
-        {/* Main headline */}
-        <h1 className="font-montserrat font-bold text-4xl sm:text-5xl lg:text-6xl text-white leading-tight mb-6">
-          Advanced Pet
+        <h1 className="font-montserrat font-bold text-4xl sm:text-5xl lg:text-6xl text-bark leading-tight mb-6">
+          The happiest marketplace for{" "}
           <br />
-          <span className="bg-gradient-to-r from-electric-mint to-deep-cobalt bg-clip-text text-transparent">
-            Intelligence Platform
+          <span className="bg-gradient-to-r from-paw-coral via-paw-purple to-paw-teal bg-clip-text text-transparent">
+            smart pet accessories
           </span>
         </h1>
 
-        <p className="text-slate-400 text-lg sm:text-xl max-w-2xl mx-auto mb-10">
-          Enterprise-grade AI accessories for the modern pet industry. Wholesale
-          and dropshipping solutions with seamless integration.
+        <p className="text-bark-light text-lg sm:text-xl max-w-2xl mx-auto mb-10">
+          List your AI-powered pet products, connect with pet-loving retailers
+          worldwide, and grow your business with tail-wagging results. 🐾
         </p>
 
-        {/* CTA buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
-            href="/catalog"
-            className="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-electric-mint to-deep-cobalt text-charcoal font-montserrat font-bold text-lg hover:shadow-glow transition-all"
+            href="/signup"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-paw-coral to-paw-pink text-white font-montserrat font-bold text-lg hover:shadow-coral-glow transition-all hover:scale-105"
           >
-            View Catalog
+            <PawPrint className="w-5 h-5" />
+            Start Selling
           </Link>
           <Link
-            href="/admin"
-            className="w-full sm:w-auto px-8 py-4 rounded-xl border border-slate-500 text-slate-300 font-medium hover:border-electric-mint hover:text-electric-mint transition-colors"
+            href="/catalog"
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-full border-2 border-paw-teal text-paw-teal font-montserrat font-semibold text-lg hover:bg-paw-teal hover:text-white transition-all"
           >
-            Admin Dashboard
+            <Zap className="w-5 h-5" />
+            Browse Catalog
           </Link>
+        </div>
+
+        <div className="mt-10 flex items-center justify-center gap-2 text-bark-light text-sm">
+          <Heart className="w-4 h-4 text-paw-coral fill-paw-coral" />
+          Trusted by 1,200+ sellers of AI-powered pet technology
         </div>
       </div>
     </section>

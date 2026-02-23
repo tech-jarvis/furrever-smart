@@ -46,21 +46,21 @@ export default function AdminListingsPage() {
 
   return (
     <div className="p-8">
-      <h1 className="font-montserrat font-bold text-3xl text-white mb-2">
+      <h1 className="font-montserrat font-bold text-3xl text-bark mb-2">
         Listings
       </h1>
-      <p className="text-slate-400 mb-8">
+      <p className="text-bark-light mb-8">
         Manage your product catalog. Add, edit, or remove listings.
       </p>
 
       {/* Add New Listing form */}
-      <div className="mb-12 p-6 rounded-2xl bg-slate/60 border border-slate-600/50">
+      <div className="mb-12 p-6 rounded-2xl bg-white border border-warm-gray shadow-warm">
         <AddListingForm onAdd={handleAdd} />
       </div>
 
       {/* Active listings table */}
       <div>
-        <h2 className="font-montserrat font-semibold text-xl text-white mb-4">
+        <h2 className="font-montserrat font-semibold text-xl text-bark mb-4">
           Active Listings
         </h2>
         <ListingsTable

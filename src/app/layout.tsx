@@ -15,8 +15,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Furrever Smart | AI-Powered Pet Accessories",
-  description: "Enterprise-grade AI pet accessories for wholesale and dropshipping",
+  title: "Furrever Smart | B2B Marketplace for AI-Powered Pet Accessories",
+  description:
+    "The B2B marketplace for AI-powered pet accessories. List your smart pet products, connect with global retailers, and scale with automated fulfillment and analytics.",
 };
 
 export default function RootLayout({

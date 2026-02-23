@@ -3,32 +3,67 @@
 @tailwind utilities;
 
 :root {
-  --charcoal: #0f172a;
-  --slate: #1e293b;
-  --electric-mint: #06ffa5;
-  --deep-cobalt: #0ea5e9;
+  --cream: #fff8f3;
+  --warm-gray: #f3ece7;
+  --paw-coral: #ff6b6b;
+  --paw-teal: #20b2aa;
+  --paw-purple: #9b72f2;
+  --paw-pink: #ff8fa3;
+  --pet-amber: #fbbf24;
+  --pet-orange: #ff9f43;
+  --bark: #3d2c2e;
+  --bark-light: #8b7e7e;
 }
 
 body {
-  background-color: var(--charcoal);
-  color: #e2e8f0;
+  background-color: var(--cream);
+  color: var(--bark);
 }
 
-/* Custom scrollbar for dark theme */
+/* Custom scrollbar – warm theme */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--slate);
+  background: var(--warm-gray);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #475569;
+  background: #c4b8b0;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #64748b;
+  background: #a89890;
+}
+
+/* Subtle animations */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float-delayed {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-delayed {
+  animation: float-delayed 4s ease-in-out 1s infinite;
 }
